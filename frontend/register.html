@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — Nabha Vidya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/premium.css" />
+</head>
+<body class="premium-bg flex min-h-screen flex-col justify-center px-4 py-10 text-slate-900">
+  <div class="mx-auto mb-6 flex w-full max-w-lg items-center justify-between">
+    <a href="/" class="text-xs font-bold text-slate-600 hover:text-teal-700">&larr; All Portals</a>
+    <div id="langSwitcher" class="inline-flex gap-1 rounded-xl border border-slate-200 bg-white p-1"></div>
+  </div>
+
+  <div class="mx-auto w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-7 shadow-lg">
+    <span id="roleBadge" class="inline-block rounded-full bg-teal-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-700">
+      Registration
+    </span>
+    <h1 id="pageTitle" class="mt-2 text-2xl font-extrabold">Create Account</h1>
+    <p class="mt-1 text-xs text-slate-500">Join the Nabha Vidya digital learning community.</p>
+
+    <div id="errorBox" class="mt-4 hidden rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-700"></div>
+
+    <form id="registerForm" class="mt-5 grid gap-4 sm:grid-cols-2">
+      <div class="sm:col-span-2">
+        <label class="mb-1 block text-xs font-bold text-slate-700">Full Name</label>
+        <input id="fullName" type="text" required class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm" />
+      </div>
+      <div class="sm:col-span-2">
+        <label class="mb-1 block text-xs font-bold text-slate-700">Email Address</label>
+        <input id="email" type="email" required class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm" />
+      </div>
+      <div>
+        <label class="mb-1 block text-xs font-bold text-slate-700">Password</label>
+        <input id="password" type="password" minlength="6" required class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm" />
+      </div>
+      <div>
+        <label class="mb-1 block text-xs font-bold text-slate-700">Preferred Language</label>
+        <select id="preferredLanguage" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
+          <option value="EN">English</option>
+          <option value="PA">Punjabi (ਪੰਜਾਬੀ)</option>
+          <option value="HI">Hindi (हिन्दी)</option>
+        </select>
+      </div>
+
+      <div id="schoolWrap" class="sm:col-span-2">
+        <label class="mb-1 block text-xs font-bold text-slate-700">School</label>
+        <select id="schoolId" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
+          <option value="">Select School in Nabha / Patiala</option>
+        </select>
+      </div>
+
+      <div id="studentFields" class="grid gap-4 sm:col-span-2 sm:grid-cols-2">
+        <div>
+          <label class="mb-1 block text-xs font-bold text-slate-700">Class (6–12)</label>
+          <select id="classLevel" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
+            <option value="6">Class 6</option>
+            <option value="7">Class 7</option>
+            <option value="8">Class 8</option>
+            <option value="9">Class 9</option>
+            <option value="10" selected>Class 10</option>
+            <option value="11">Class 11</option>
+            <option value="12">Class 12</option>
+          </select>
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-slate-700">Roll Number</label>
+          <input id="rollNumber" type="text" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div id="teacherFields" class="hidden grid gap-4 sm:col-span-2 sm:grid-cols-2">
+        <div>
+          <label class="mb-1 block text-xs font-bold text-slate-700">Qualification</label>
+          <input id="qualification" type="text" placeholder="M.Sc., B.Ed." class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-slate-700">Specialization</label>
+          <input id="specialization" type="text" placeholder="Mathematics / Science" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm" />
+        </div>
+      </div>
+
+      <button type="submit" class="mt-2 w-full rounded-xl bg-teal-700 py-2.5 text-sm font-bold text-white hover:bg-teal-800 sm:col-span-2">
+        Create Account
+      </button>
+    </form>
+
+    <p class="mt-5 border-t border-slate-100 pt-4 text-center text-xs text-slate-500">
+      Already registered? <a id="loginLink" href="/login.html" class="font-bold text-teal-700 hover:underline">Sign in here</a>
+    </p>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    if (getToken() && getUser()) window.location.href = '/dashboard.html';
+    renderLangButtons('langSwitcher');
+
+    const params = new URLSearchParams(window.location.search);
+    const roleParam = (params.get('role') || 'student').toLowerCase();
+    const apiRole = ['student', 'teacher', 'admin'].includes(roleParam) ? roleParam.toUpperCase() : 'STUDENT';
+    const roleLabel = apiRole === 'ADMIN' ? 'Administrator' : apiRole === 'TEACHER' ? 'Teacher' : 'Student';
+
+    document.getElementById('roleBadge').textContent = `${roleLabel} Registration`;
+    document.getElementById('pageTitle').textContent = `Create ${roleLabel} Account`;
+    document.getElementById('loginLink').href = `/login.html?role=${apiRole.toLowerCase()}`;
+
+    if (apiRole === 'ADMIN') {
+      document.getElementById('schoolWrap').classList.add('hidden');
+      document.getElementById('studentFields').classList.add('hidden');
+    } else if (apiRole === 'TEACHER') {
+      document.getElementById('studentFields').classList.add('hidden');
+      document.getElementById('teacherFields').classList.remove('hidden');
+    }
+
+    apiRequest('/auth/schools')
+      .then((res) => {
+        const sel = document.getElementById('schoolId');
+        (res.data.schools || []).forEach((s) => {
+          const opt = document.createElement('option');
+          opt.value = s.id;
+          opt.textContent = `${s.name} (${s.villageOrTown})`;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('errorBox');
+      errBox.classList.add('hidden');
+      try {
+        await apiRequest(`/auth/register/${apiRole}`, {
+          method: 'POST',
+          body: JSON.stringify({
+            fullName: document.getElementById('fullName').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            password: document.getElementById('password').value,
+            preferredLanguage: document.getElementById('preferredLanguage').value,
+            schoolId: document.getElementById('schoolId').value || undefined,
+            classLevel: Number(document.getElementById('classLevel').value),
+            rollNumber: document.getElementById('rollNumber').value.trim(),
+            qualification: document.getElementById('qualification').value.trim(),
+            specialization: document.getElementById('specialization').value.trim(),
+            role: apiRole,
+          }),
+        });
+        window.location.href = `/login.html?role=${apiRole.toLowerCase()}`;
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

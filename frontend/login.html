@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Nabha Vidya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/premium.css" />
+</head>
+<body class="premium-bg relative min-h-screen overflow-x-hidden text-slate-900">
+  <!-- Top Bar -->
+  <header class="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5">
+    <a href="/" class="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white/80 px-3.5 py-2 text-xs font-bold text-slate-700 shadow-xs backdrop-blur transition hover:border-teal-400 hover:text-teal-700">
+      &larr; All Portals
+    </a>
+    <div class="flex items-center gap-3">
+      <div class="hidden items-center gap-2 rounded-xl bg-white/80 px-3 py-1.5 text-xs font-bold text-teal-800 shadow-xs sm:inline-flex">
+        <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+        Nabha Vidya • Classes 6–12
+      </div>
+      <div id="langSwitcher" class="inline-flex gap-1 rounded-xl border border-slate-200 bg-white/90 p-1 shadow-xs"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 mx-auto flex min-h-[calc(100vh-88px)] max-w-6xl flex-col justify-center px-5 pb-14 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+    <!-- Left Column: Login / OTP / Password Reset Card -->
+    <div class="animate-fade-up glass-card w-full max-w-md rounded-3xl border border-white/80 p-8 shadow-2xl shadow-teal-900/10">
+      <div class="flex items-center justify-between">
+        <span id="roleBadge" class="inline-block rounded-full bg-teal-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-700 ring-1 ring-teal-200">
+          Portal Login
+        </span>
+        <span class="text-[11px] font-semibold text-slate-400">2-Step OTP Secured</span>
+      </div>
+
+      <h1 id="pageTitle" class="mt-3 text-2xl font-extrabold tracking-tight text-slate-900">Sign In</h1>
+      <p id="stepHint" class="mt-1 text-xs text-slate-500">Step 1 of 2: Enter your registered email &amp; password</p>
+
+      <div id="errorBox" class="mt-4 hidden rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-700"></div>
+      <div id="infoBox" class="mt-4 hidden rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-medium text-emerald-800"></div>
+      <div id="otpPreviewBox" class="mt-4 hidden rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"></div>
+
+      <!-- Login Step 1 Form -->
+      <form id="loginForm" class="mt-5 space-y-4">
+        <div>
+          <label class="mb-1.5 block text-xs font-bold text-slate-700">Email Address</label>
+          <input id="emailInput" type="email" required class="w-full rounded-xl border border-slate-200 bg-white/90 px-4 py-2.5 text-sm transition focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
+        </div>
+        <div>
+          <div class="mb-1.5 flex items-center justify-between">
+            <label class="text-xs font-bold text-slate-700">Password</label>
+            <button type="button" id="forgotBtn" class="text-xs font-bold text-teal-700 hover:underline">Forgot Password?</button>
+          </div>
+          <input id="passwordInput" type="password" required class="w-full rounded-xl border border-slate-200 bg-white/90 px-4 py-2.5 text-sm transition focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 py-3 text-sm font-bold text-white shadow-md shadow-teal-700/20 transition hover:brightness-105">
+          Continue &amp; Send 6-Digit OTP
+        </button>
+      </form>
+
+      <!-- Login Step 2 OTP Form -->
+      <form id="otpForm" class="mt-5 hidden space-y-4">
+        <div>
+          <div class="mb-1.5 flex items-center justify-between text-xs font-bold text-slate-700">
+            <span>6-Digit OTP Code</span>
+            <span id="countdownLabel" class="rounded-md bg-amber-100 px-2 py-0.5 text-amber-800">05:00</span>
+          </div>
+          <input id="otpInput" type="text" maxlength="6" required placeholder="000000"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-center font-mono text-2xl font-extrabold tracking-[0.5em] focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-teal-700 to-emerald-600 py-3 text-sm font-bold text-white shadow-md transition hover:brightness-105">
+          Verify OTP &amp; Enter Dashboard
+        </button>
+        <div class="flex items-center justify-between text-xs">
+          <button type="button" id="backToStep1" class="font-semibold text-slate-500 hover:text-slate-800">Change Email</button>
+          <button type="button" id="resendBtn" class="font-bold text-teal-700 hover:underline">Resend OTP</button>
+        </div>
+      </form>
+
+      <!-- Forgot Password Step 1 -->
+      <form id="forgotForm" class="mt-5 hidden space-y-4">
+        <div>
+          <label class="mb-1.5 block text-xs font-bold text-slate-700">Registered Email Address</label>
+          <input id="resetEmailInput" type="email" required class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm focus:border-teal-600 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-amber-600 py-3 text-sm font-bold text-white shadow-md transition hover:bg-amber-700">
+          Send Password Reset OTP
+        </button>
+        <button type="button" id="cancelForgotBtn" class="w-full text-center text-xs font-bold text-slate-500 hover:text-slate-800">
+          &larr; Back to Sign In
+        </button>
+      </form>
+
+      <!-- Forgot Password Step 2 -->
+      <form id="resetForm" class="mt-5 hidden space-y-4">
+        <div>
+          <label class="mb-1.5 block text-xs font-bold text-slate-700">6-Digit Reset OTP</label>
+          <input id="resetOtpInput" type="text" maxlength="6" required placeholder="000000"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-center font-mono text-xl font-extrabold tracking-[0.4em]" />
+        </div>
+        <div>
+          <label class="mb-1.5 block text-xs font-bold text-slate-700">New Password (min 6 chars)</label>
+          <input id="newPasswordInput" type="password" minlength="6" required placeholder="Enter new password"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm" />
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-teal-700 py-3 text-sm font-bold text-white shadow-md transition hover:bg-teal-800">
+          Update Password &amp; Sign In
+        </button>
+        <button type="button" id="backFromResetBtn" class="w-full text-center text-xs font-bold text-slate-500 hover:text-slate-800">
+          &larr; Back to Sign In
+        </button>
+      </form>
+
+      <p class="mt-6 border-t border-slate-100 pt-4 text-center text-xs text-slate-500">
+        Need an account? <a id="registerLink" href="/register.html" class="font-bold text-teal-700 hover:underline">Register here</a>
+      </p>
+    </div>
+
+    <!-- Right-Side Editorial Quote & Context -->
+    <div class="mt-8 hidden max-w-md lg:block lg:pb-44">
+      <span class="inline-flex items-center gap-2 rounded-full bg-amber-100/90 px-3.5 py-1 text-xs font-bold text-amber-900">
+        Empowering Rural Scholars • Nabha, Punjab
+      </span>
+      <h2 class="mt-4 text-3xl font-extrabold leading-tight text-slate-900">
+        “Knowledge grows wherever curiosity takes root.”
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
+        Learn in English, Punjabi, or Hindi — connect directly with your teachers, attempt interactive quizzes, and get instant help from Nabha Vidya AI Guru.
+      </p>
+    </div>
+  </main>
+
+  <!-- Right-Side Bottom Animated Illustration: Student Reading Under a Swaying Tree -->
+  <div class="pointer-events-none fixed bottom-0 right-0 z-0 w-[340px] opacity-95 sm:w-[440px] lg:w-[500px]">
+    <svg viewBox="0 0 420 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Student reading a book under a swaying tree">
+      <!-- Warm Sun Glow -->
+      <g class="sun-pulse">
+        <circle cx="315" cy="65" r="44" fill="#FDE68A" fill-opacity="0.45" />
+        <circle cx="315" cy="65" r="26" fill="#FBBF24" fill-opacity="0.7" />
+      </g>
+
+      <!-- Soft Ground & Rolling Hill -->
+      <path d="M20 300C95 255 215 248 335 268C375 274 405 284 420 295V320H0V310C6 306 12 303 20 300Z" fill="#A7F3D0" />
+      <path d="M70 308C155 270 265 266 420 296V320H45C52 315 61 312 70 308Z" fill="#34D399" fill-opacity="0.55" />
+
+      <!-- Tree Trunk & Branches -->
+      <g class="tree-sway">
+        <path d="M254 282C258 232 258 190 250 142C246 118 228 96 205 84L216 74C238 86 254 106 263 128C272 102 290 85 314 76L320 88C294 98 279 116 274 144C271 190 274 235 284 282H254Z" fill="#78350F" />
+        <!-- Lush Swaying Tree Canopy -->
+        <g class="canopy-drift">
+          <ellipse cx="262" cy="96" rx="92" ry="56" fill="#0F766E" />
+          <ellipse cx="210" cy="112" rx="54" ry="38" fill="#0D9488" />
+          <ellipse cx="318" cy="110" rx="58" ry="40" fill="#115E59" />
+          <ellipse cx="265" cy="66" rx="62" ry="38" fill="#14B8A6" fill-opacity="0.85" />
+          <circle cx="222" cy="84" r="22" fill="#2DD4BF" fill-opacity="0.45" />
+          <circle cx="300" cy="88" r="20" fill="#34D399" fill-opacity="0.4" />
+        </g>
+
+        <!-- Falling Floating Leaves -->
+        <path class="leaf-fall-1" d="M210 135C216 129 224 131 223 139C217 143 211 141 210 135Z" fill="#10B981" />
+        <path class="leaf-fall-2" d="M312 132C319 126 326 130 324 138C318 142 313 139 312 132Z" fill="#F59E0B" />
+      </g>
+
+      <!-- Student Sitting & Reading Book Under the Tree -->
+      <g class="student-breathe">
+        <!-- Shadow on grass -->
+        <ellipse cx="192" cy="283" rx="46" ry="8" fill="#065F46" fill-opacity="0.22" />
+        <!-- Crossed Legs / Trousers -->
+        <path d="M162 276C162 264 176 258 192 258C209 258 222 266 222 277C222 282 208 283 192 283C174 283 162 281 162 276Z" fill="#1E293B" />
+        <!-- Torso / Sweater -->
+        <path d="M174 220C174 210 183 205 193 205C204 205 212 211 212 221L215 261H170L174 220Z" fill="#F59E0B" />
+        <!-- Turban / Head -->
+        <circle cx="192" cy="186" r="16" fill="#FDBA74" />
+        <path d="M176 184C176 172 184 166 193 166C203 166 210 173 209 184C202 180 184 180 176 184Z" fill="#0F766E" />
+        <!-- Arms holding book -->
+        <path d="M173 224L162 246L177 252" stroke="#D97706" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M212 224L222 246L205 252" stroke="#D97706" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Open Book with Turning Page -->
+        <path d="M166 244L192 250L218 244V262L192 268L166 262V244Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" />
+        <line x1="192" y1="250" x2="192" y2="268" stroke="#0F766E" stroke-width="1.5" />
+        <path class="page-flutter" d="M192 250L213 241V257L192 266V250Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2" />
+      </g>
+    </svg>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    if (getToken() && getUser()) window.location.href = '/dashboard.html';
+    renderLangButtons('langSwitcher');
+
+    const params = new URLSearchParams(window.location.search);
+    const roleParam = (params.get('role') || 'student').toLowerCase();
+    const apiRole = ['student', 'teacher', 'admin'].includes(roleParam) ? roleParam.toUpperCase() : 'STUDENT';
+    const roleLabel = apiRole === 'ADMIN' ? 'Administrator' : apiRole === 'TEACHER' ? 'Teacher' : 'Student';
+
+    document.getElementById('roleBadge').textContent = `${roleLabel} Portal`;
+    document.getElementById('pageTitle').textContent = `${roleLabel} Sign In`;
+    document.getElementById('registerLink').href = `/register.html?role=${apiRole.toLowerCase()}`;
+    document.getElementById('emailInput').placeholder = `${apiRole.toLowerCase()}@nabhavidya.org`;
+    document.getElementById('resetEmailInput').placeholder = `${apiRole.toLowerCase()}@nabhavidya.org`;
+
+    let countdownTimer = null;
+    let secondsLeft = 300;
+    let currentEmail = '';
+
+    function showOnlyForm(formId, title, hint) {
+      ['loginForm', 'otpForm', 'forgotForm', 'resetForm'].forEach((id) => {
+        document.getElementById(id).classList.toggle('hidden', id !== formId);
+      });
+      document.getElementById('pageTitle').textContent = title;
+      document.getElementById('stepHint').textContent = hint;
+    }
+
+    function showError(msg) {
+      const box = document.getElementById('errorBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function showInfo(msg) {
+      const info = document.getElementById('infoBox');
+      info.textContent = msg;
+      info.classList.remove('hidden');
+    }
+
+    function clearMessages() {
+      document.getElementById('errorBox').classList.add('hidden');
+      document.getElementById('infoBox').classList.add('hidden');
+    }
+
+    function showOtpPreview(devOtp) {
+      const prev = document.getElementById('otpPreviewBox');
+      if (devOtp) {
+        prev.innerHTML = `<strong>OTP Verification Code:</strong> <span class="font-mono text-sm font-extrabold tracking-widest">${escapeHtml(devOtp)}</span>`;
+        prev.classList.remove('hidden');
+      } else {
+        prev.classList.add('hidden');
+      }
+    }
+
+    function startCountdown(secs) {
+      if (countdownTimer) clearInterval(countdownTimer);
+      secondsLeft = secs || 300;
+      countdownTimer = setInterval(() => {
+        if (secondsLeft > 0) secondsLeft -= 1;
+        const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+        const s = String(secondsLeft % 60).padStart(2, '0');
+        document.getElementById('countdownLabel').textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearMessages();
+      currentEmail = document.getElementById('emailInput').value.trim();
+      const password = document.getElementById('passwordInput').value;
+      try {
+        const res = await apiRequest(`/auth/login/${apiRole}`, {
+          method: 'POST',
+          body: JSON.stringify({ email: currentEmail, password, role: apiRole }),
+        });
+        showOnlyForm('otpForm', 'Verify 6-Digit OTP', `Step 2 of 2: Enter the OTP generated for ${currentEmail}`);
+        showInfo(res.message);
+        showOtpPreview(res.data.devOtp);
+        startCountdown(res.data.expiresInSeconds);
+      } catch (err) {
+        showError(err.message);
+      }
+    });
+
+    document.getElementById('otpForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearMessages();
+      const otp = document.getElementById('otpInput').value.trim();
+      try {
+        const res = await apiRequest(`/auth/verify-otp/${apiRole}`, {
+          method: 'POST',
+          body: JSON.stringify({ email: currentEmail, otp, role: apiRole }),
+        });
+        saveAuth(res.data.token, res.data.user);
+        window.location.href = '/dashboard.html';
+      } catch (err) {
+        showError(err.message);
+      }
+    });
+
+    document.getElementById('backToStep1').addEventListener('click', () => {
+      clearMessages();
+      showOtpPreview('');
+      showOnlyForm('loginForm', `${roleLabel} Sign In`, 'Step 1 of 2: Enter your registered email & password');
+    });
+
+    document.getElementById('resendBtn').addEventListener('click', async () => {
+      clearMessages();
+      try {
+        const res = await apiRequest(`/auth/resend-otp/${apiRole}`, {
+          method: 'POST',
+          body: JSON.stringify({ email: currentEmail, role: apiRole }),
+        });
+        showInfo(res.message);
+        showOtpPreview(res.data.devOtp);
+        startCountdown(res.data.expiresInSeconds);
+      } catch (err) {
+        showError(err.message);
+      }
+    });
+
+    document.getElementById('forgotBtn').addEventListener('click', () => {
+      clearMessages();
+      showOtpPreview('');
+      document.getElementById('resetEmailInput').value = document.getElementById('emailInput').value.trim();
+      showOnlyForm('forgotForm', `Reset ${roleLabel} Password`, 'Enter your registered email to receive a 6-digit reset OTP');
+    });
+
+    const backToLogin = () => {
+      clearMessages();
+      showOtpPreview('');
+      showOnlyForm('loginForm', `${roleLabel} Sign In`, 'Step 1 of 2: Enter your registered email & password');
+    };
+    document.getElementById('cancelForgotBtn').addEventListener('click', backToLogin);
+    document.getElementById('backFromResetBtn').addEventListener('click', backToLogin);
+
+    document.getElementById('forgotForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearMessages();
+      currentEmail = document.getElementById('resetEmailInput').value.trim();
+      try {
+        const res = await apiRequest(`/auth/forgot-password/${apiRole}`, {
+          method: 'POST',
+          body: JSON.stringify({ email: currentEmail, role: apiRole }),
+        });
+        showOnlyForm('resetForm', 'Set New Password', `Enter the 6-digit OTP sent to ${currentEmail} and your new password`);
+        showInfo(res.message);
+        showOtpPreview(res.data.devOtp);
+      } catch (err) {
+        showError(err.message);
+      }
+    });
+
+    document.getElementById('resetForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearMessages();
+      const otp = document.getElementById('resetOtpInput').value.trim();
+      const newPassword = document.getElementById('newPasswordInput').value;
+      try {
+        const res = await apiRequest(`/auth/reset-password/${apiRole}`, {
+          method: 'POST',
+          body: JSON.stringify({ email: currentEmail, otp, newPassword, role: apiRole }),
+        });
+        showOtpPreview('');
+        showOnlyForm('loginForm', `${roleLabel} Sign In`, 'Password updated! Sign in with your new password');
+        document.getElementById('emailInput').value = currentEmail;
+        showInfo(res.message);
+      } catch (err) {
+        showError(err.message);
+      }
+    });
+  </script>
+</body>
+</html>

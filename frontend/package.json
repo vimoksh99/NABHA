@@ -1,0 +1,9 @@
+{
+  "name": "nabha-vidya-frontend",
+  "version": "1.0.0",
+  "description": "Nabha Vidya Pure HTML/Tailwind/Vanilla JS Frontend (No Vite, No React)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Gurmukhi', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.premium-bg {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(13, 148, 136, 0.14), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(245, 158, 11, 0.16), transparent 46%),
+    radial-gradient(circle at 80% 14%, rgba(14, 165, 233, 0.10), transparent 38%),
+    linear-gradient(160deg, #f8fafc 0%, #f5f5f4 55%, #fefce8 100%);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes treeSway {
+  0%, 100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes canopyDrift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(4px, -3px) scale(1.015);
+  }
+}
+
+@keyframes leafFall1 {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-55px, 95px) rotate(140deg);
+    opacity: 0;
+  }
+}
+
+@keyframes leafFall2 {
+  0% {
+    transform: translate(0, 0) rotate(15deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(35px, 110px) rotate(-120deg);
+    opacity: 0;
+  }
+}
+
+@keyframes studentBreathe {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes pageFlutter {
+  0%, 100% {
+    transform: scaleX(1) skewY(0deg);
+  }
+  50% {
+    transform: scaleX(0.86) skewY(-4deg);
+  }
+}
+
+@keyframes sunPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.tree-sway {
+  transform-origin: 260px 275px;
+  animation: treeSway 6.5s ease-in-out infinite;
+}
+
+.canopy-drift {
+  transform-origin: center;
+  animation: canopyDrift 5s ease-in-out infinite;
+}
+
+.leaf-fall-1 {
+  animation: leafFall1 6s ease-in-out infinite;
+}
+
+.leaf-fall-2 {
+  animation: leafFall2 7.4s ease-in-out 1.8s infinite;
+}
+
+.student-breathe {
+  animation: studentBreathe 4s ease-in-out infinite;
+}
+
+.page-flutter {
+  transform-origin: 185px 245px;
+  animation: pageFlutter 2.8s ease-in-out infinite;
+}
+
+.sun-pulse {
+  transform-origin: 315px 65px;
+  animation: sunPulse 5s ease-in-out infinite;
+}
+
+.toast-in {
+  animation: toastIn 0.3s ease-out both;
+}
