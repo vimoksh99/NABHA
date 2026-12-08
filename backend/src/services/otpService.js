@@ -158,7 +158,9 @@ async function createAndSendOtp({ user, purpose = 'LOGIN' }) {
     provider: delivery.provider,
     delivered: delivery.delivered,
     expiresInSeconds: env.otpExpiryMinutes * 60,
-    ...(delivery.devPreview && env.nodeEnv !== 'production' ? { devOtp: otp } : {}),
+    ...(delivery.provider === 'demo_preview' || (delivery.devPreview && env.nodeEnv !== 'production')
+      ? { devOtp: otp }
+      : {}),
   };
 }
 
