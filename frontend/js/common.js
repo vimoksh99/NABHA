@@ -75,7 +75,9 @@ function t(key) {
 }
 
 function getToken() {
-  return localStorage.getItem('nabha_token');
+  const tok = localStorage.getItem('nabha_token');
+  if (!tok || tok === 'undefined' || tok === 'null') return null;
+  return tok;
 }
 
 function getUser() {
@@ -108,6 +110,10 @@ async function apiRequest(path, options = {}) {
 
   const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && window.location.pathname.includes('dashboard')) {
+    logout();
+    throw new Error(data.message || 'Session expired. Please sign in again.');
+  }
   if (!res.ok) {
     throw new Error(data.message || `Request failed (${res.status})`);
   }

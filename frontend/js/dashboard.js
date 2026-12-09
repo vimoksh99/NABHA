@@ -2,7 +2,8 @@ const token = getToken();
 let currentUser = getUser();
 
 if (!token || !currentUser) {
-  window.location.href = '/';
+  window.location.replace('/');
+  throw new Error('Redirecting to portal login...');
 }
 
 renderLangButtons('langSwitcher');
